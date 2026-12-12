@@ -1,0 +1,14 @@
+(()=>{const O=window.OWC;
+O.cfg=Object.assign({lang:'uz',sens:.5,sv:.6,mv:.4,q:'high',dn:'auto',music:true},JSON.parse(localStorage.owc_cfg||'{}'));
+O.saveCfg=()=>localStorage.owc_cfg=JSON.stringify(O.cfg);
+O.newState=ch=>({name:ch.name,ch,money:1000,bank:0,xp:0,lvl:1,done:0,hist:[],inv:{},cars:[],houses:[],biz:[],hp:100,st:100,hu:100,en:100,time:8,pos:[26,26]});
+O.hasSave=()=>!!localStorage.owc_save;
+O.save=()=>{if(O.S){localStorage.owc_save=JSON.stringify(O.S);return true}};
+O.load=()=>{try{O.S=JSON.parse(localStorage.owc_save);return !!O.S}catch(e){return false}};
+O.log=(d,a)=>{O.S.hist.unshift({d,a,t:new Date().toLocaleString()});O.S.hist.length=Math.min(O.S.hist.length,50)};
+O.earn=(n,w)=>{O.S.money+=n;O.log(w,n)};
+O.spend=(n,w)=>{if(n>O.S.money)return false;O.S.money-=n;O.log(w,-n);return true};
+O.xp=n=>{const s=O.S;s.xp+=n;while(s.xp>=s.lvl*100){s.xp-=s.lvl*100;s.lvl++}};
+O.deposit=n=>{n=Math.floor(n);if(!(n>0)||n>O.S.money)return false;O.S.money-=n;O.S.bank+=n;O.log('Deposit',-n);return true};
+O.withdraw=n=>{n=Math.floor(n);if(!(n>0)||n>O.S.bank)return false;O.S.bank-=n;O.S.money+=n;O.log('Withdraw',n);return true};
+})();

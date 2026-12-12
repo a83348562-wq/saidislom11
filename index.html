@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>OPEN WORLD CITY: LIFE &amp; LEGENDS</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"></head><body>
+<canvas id="gl"></canvas>
+<section id="loading" class="scr"><h1>OPEN WORLD <b>CITY</b></h1><h2>LIFE &amp; LEGENDS</h2><div class="bar"><i id="lbar"></i></div><p id="lpct">0%</p><p id="ltip"></p><button class="btn sm" data-a="music" id="mus">♪</button></section>
+<section id="menu" class="scr hide"><h1>OPEN WORLD <b>CITY</b></h1><h2>LIFE &amp; LEGENDS</h2><nav>
+<button class="btn" data-a="new" data-i="new"></button><button class="btn" data-a="cont" data-i="cont"></button><button class="btn" data-a="open" data-v="set" data-i="set"></button><button class="btn" data-a="gar" data-i="gar"></button><button class="btn" data-a="open" data-v="prof" data-i="prof"></button><button class="btn" data-a="open" data-v="cred" data-i="cred"></button><button class="btn" data-a="open" data-v="mp" data-i="mp"></button></nav></section>
+<div id="hud" class="hide"><div id="hl"><b id="hName"></b><div>💵 $<span id="hMoney"></span> · <span data-i="lvl"></span> <span id="hLvl"></span> · XP <span id="hXp"></span></div>
+<div class="b"><label data-i="hp"></label><i><u id="b_hp"></u></i></div><div class="b"><label data-i="st"></label><i><u id="b_st"></u></i></div><div class="b"><label data-i="hu"></label><i><u id="b_hu"></u></i></div><div class="b"><label data-i="en"></label><i><u id="b_en"></u></i></div></div>
+<div id="hr"><div id="hTime"></div><canvas id="mm" width="150" height="150"></canvas><div class="hb"><button data-a="open" data-v="map">🗺</button><button data-a="open" data-v="inv">🎒</button><button data-a="open" data-v="pause">⏸</button></div></div>
+<div id="hMis"></div><div id="hint"></div><div id="spd"></div></div>
+<div id="touch" class="hide"><div id="joy"><i id="knob"></i></div><div id="tb"><button data-k="Space">⤒</button><button data-k="ShiftLeft">🏃</button><button id="tAct">E</button><button data-k="KeyS">⛔</button><button data-k="KeyW">⛽</button></div></div>
+<div id="modal" class="hide"><div class="box"><header><h3 id="mT"></h3><button class="x" data-a="close">✕</button></header><div id="mB"></div></div></div><div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="config.js"></script><script src="economy.js"></script><script src="game.js"></script></body></html>
